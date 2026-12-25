@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koefisien Gini Interaktif</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Simulator Koefisien Gini</h1>
+      <p>Geser pendapatan tiap desil (10% penduduk) untuk melihat kurva Lorenz dan nilai Gini.</p>
+    </header>
+    <section class="grid">
+      <div class="card">
+        <h2>Pendapatan per Desil (juta Rp/bulan)</h2>
+        <div id="sliders" class="sliders"></div>
+        <div class="preset-row">
+          <button type="button" data-preset="equal">Merata</button>
+          <button type="button" data-preset="indonesia">Indonesia (perkiraan)</button>
+          <button type="button" data-preset="gap">Sangat Timpang</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Kurva Lorenz</h2>
+        <canvas id="lorenz" width="520" height="420"></canvas>
+        <div class="result">
+          <div><span class="label">Koefisien Gini</span><strong id="gini-value">0.000</strong></div>
+          <div><span class="label">Kategori</span><span id="gini-category">-</span></div>
+          <div><span class="label">Rasio desil 10 / desil 1</span><span id="ratio-value">-</span></div>
+        </div>
+      </div>
+    </section>
+    <footer>Kurva Lorenz dibangun dari 10 kelompok desil dengan pangsa penduduk sama (10% per desil).</footer>
+  </main>
+  <script src="js/lorenz.js"></script>
+  <script src="js/giniCalc.js"></script>
+  <script src="js/sliders.js"></script>
+</body>
+</html>
